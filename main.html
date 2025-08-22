@@ -286,10 +286,11 @@
         /* Hours Image */
         .hours-image {
             width: 100%;
-            max-width: 300px;
+            max-width: 450px; /* Increased from 300px */
             height: auto;
             border-radius: 10px;
             margin: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Added subtle shadow */
         }
 
         /* Contact Section */
@@ -385,26 +386,40 @@
         }
 
        
-        .ubereats-btn {
+        .delivery-btn {
             display: inline-block;
-            background: linear-gradient(135deg, #06c167, #049e52);
-            color: white;
             font-family: 'Poppins', sans-serif;
             font-weight: 600;
-            padding: 16px 40px;
+            padding: 16px 32px;
             border-radius: 50px;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             text-decoration: none;
-            box-shadow: 0 6px 20px rgba(6, 193, 103, 0.3);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
             transition: all 0.3s ease;
             letter-spacing: 0.5px;
             text-transform: uppercase;
+            min-width: 180px;
+            text-align: center;
         }
 
-        .ubereats-btn:hover {
-            background: linear-gradient(135deg, #049e52, #038a45);
+        .delivery-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(6, 193, 103, 0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .ubereats-btn {
+            background: linear-gradient(135deg, #06c167, #049e52);
+            color: white;
+        }
+
+        .skip-btn {
+            background: linear-gradient(135deg, #e60012, #cc0010);
+            color: white;
+        }
+
+        .doordash-btn {
+            background: linear-gradient(135deg, #ff3008, #e02a00);
+            color: white;
         }
 
         /* Responsive Design */
@@ -433,6 +448,12 @@
             .reviews {
                 grid-template-columns: 1fr;
             }
+
+            .delivery-btn {
+                padding: 14px 24px;
+                font-size: 1rem;
+                min-width: 160px;
+            }
         }
 
         /* Smooth scrolling */
@@ -450,6 +471,25 @@
         .fade-in.visible {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        .instagram-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .instagram-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .instagram-image:hover {
+            transform: scale(1.05);
         }
     </style>
 </head>
@@ -486,10 +526,17 @@
             </div>
         </div>
         <div style="text-align:center; margin-bottom:2rem; margin-top: 4em;">
-            <a href="https://www.ubereats.com/ca/store/falafel-scoop/XiKE5TEnTtG8AFFe76_12A" target="_blank"
-               class="ubereats-btn">
-                Order on Uber Eats
-            </a>
+            <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                <a href="https://www.ubereats.com/ca/store/falafel-scoop/XiKE5TEnTtG8AFFe76_12A" target="_blank" class="delivery-btn ubereats-btn">
+                    Order on Uber Eats
+                </a>
+                <a href="https://www.skipthedishes.com/falafel-scoop" target="_blank" class="delivery-btn skip-btn">
+                    Order on Skip
+                </a>
+               <!-- <a href="https://www.doordash.com/store/falafel-scoop" target="_blank" class="delivery-btn doordash-btn">
+                    Order on DoorDash
+                </a> -->
+            </div>
         </div>
     </section>
     <!-- About Section -->
@@ -500,7 +547,7 @@
                 <div class="about-text">
                     <p>At Falafel Scoop, we bring you the authentic taste of the Middle East right here in Ottawa. Our commitment to fresh ingredients, traditional recipes, and exceptional service makes every visit a delightful experience.</p>
                     
-                    <p>Located in the vibrant Kent Street area, we've been serving our community with passion and dedication. Every falafel is freshly made, every sauce is crafted with care, and every meal is prepared to perfection.</p>
+                    <p>Located in the vibrant Kent Street area, we've been serving our community with passion and dedication. Every falafel is freshly made, every sauce is crafted with care.</p>
                     
                     <div class="about-features">
                         <div class="feature">
@@ -526,11 +573,20 @@
                     </div>
                 </div>
                 <div>
-                    <h3 style="color: #2c5530; margin-bottom: 1rem; text-align: center;">Our Delicious Food</h3>
-                    <div class="food-gallery">
-                        <img src="pic1.JPG" alt="Delicious falafel and Middle Eastern dishes" class="food-image">
-                        <img src="pic2.JPG" alt="Fresh ingredients and authentic cuisine" class="food-image">
-                        <img src="pic3.jpg" alt="Traditional Middle Eastern dining experience" class="food-image">
+                    <h3 style="color: #2c5530; margin-bottom: 1rem; text-align: center;">Follow Us on Instagram @falafelscoop</h3>
+                    <div class="instagram-gallery">
+                        <img src="instagram1.jpg" alt="Fresh falafel from @falafelscoop" class="instagram-image">
+                        <img src="instagram2.jpg" alt="Delicious shawarma from @falafelscoop" class="instagram-image">
+                        <img src="instagram3.jpg" alt="Middle Eastern cuisine from @falafelscoop" class="instagram-image">
+                        <img src="instagram4.jpg" alt="Fresh ingredients from @falafelscoop" class="instagram-image">
+                        <img src="instagram5.jpg" alt="Authentic dishes from @falafelscoop" class="instagram-image">
+                        <img src="instagram6.jpg" alt="Tasty food from @falafelscoop" class="instagram-image">
+                    </div>
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <a href="https://www.instagram.com/falafelscoop/" target="_blank" 
+                           style="background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d); color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: bold;">
+                            Follow Us on Instagram
+                        </a>
                     </div>
                 </div>
             </div>
@@ -559,7 +615,7 @@
                 </div>
             </div>
             <div style="text-align: center;">
-                <a href="https://www.google.com/maps/place/Falafel+Scoop/@45.413, -75.702,17z/data=!4m8!3m7!1s0x4cce05b2e8e7e7e3:0x6e2e2e2e2e2e2e2e!8m2!3d45.413!4d-75.702!9m1!1b1!16s%2Fg%2F11c5_7w7b2?entry=ttu" 
+                <a href="https://www.google.com/maps/place/Falafel+Scoop+%26+Shawarma/@45.4119592,-75.699218,17z/data=!3m1!4b1!4m6!3m5!1s0x4cce052ed63f4399:0x787b88b4dca44f90!8m2!3d45.4119555!4d-75.6966431!16s%2Fg%2F11hdss39tg?entry=ttu&g_ep=EgoyMDI1MDgwMy4wIKXMDSoASAFQAw%3D%3D#lrd=0x4cce052ed63f4399:0x787b88b4dca44f90,1" 
                    target="_blank" 
                    style="background: #f4d03f; color: #2c5530; padding: 12px 30px; border-radius: 25px; font-weight: bold; text-decoration: none; display: inline-block;">
                     Read More Google Reviews
@@ -606,7 +662,7 @@
                 <div class="map-container">
                     <h4 style="color: #2c5530; margin-bottom: 1rem;">Find Us on the Map</h4>
                     <p style="color: #666;">Located in the heart of Ottawa's downtown core</p>
-                    <a href="https://www.google.com/maps/place/Falafel+Scoop+%26+Shawarma/@45.4119592,-75.699218,17z/data=!3m1!4b1!4m6!3m5!1s0x4cce052ed63f4399:0x787b88b4dca44f90!8m2!3d45.4119555!4d-75.6966431!16s%2Fg%2F11hdss39tg?entry=ttu&g_ep=EgoyMDI1MDgwMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link">
+                    <a href="https://www.google.com/maps/place/Falafel+Scoop+%26+Shawarma/@45.4119592,-75.699218,17z/data=!3m1!4b1!4m6!3m5!1s0x4cce052ed63f4399:0x787b88b4dca44f90!8m2!3d45.4119555!4d-75.6966431!16s%2Fg%2F11hdss39tg?entry=ttu" target="_blank" class="map-link">
                         Open in Google Maps
                     </a>
                     <!-- Embedded Google Map -->
